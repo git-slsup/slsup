@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southern Luzon State University - Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html" class="active"><span class="menu-icon">🏠</span>Home</a></li>
+                <li><a href="schedule.html"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="messages.html"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html"><span class="menu-icon">⭐</span>My Grades</a></li>
+
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Home</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <div class="welcome-title">WELCOME</div>
+                    <div class="welcome-title-secondary">YUYANS!!!</div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>News & Announcements</h3>
+                    <div class="news-list">
+                        <div class="news-item">
+                            <div class="news-date">Jan 24</div>
+                            <div class="news-content">
+                                <div class="news-title">New Library Resources Available</div>
+                                <div class="news-preview">Check out the newly added online databases...</div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-date">Jan 22</div>
+                            <div class="news-content">
+                                <div class="news-title">Campus Career Fair Scheduled</div>
+                                <div class="news-preview">Join us for the annual career fair on Feb 5...</div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-date">Jan 20</div>
+                            <div class="news-content">
+                                <div class="news-title">Scholarship Opportunities Open</div>
+                                <div class="news-preview">Apply now for merit-based scholarships...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>Upcoming Assignments & Deadlines</h3>
+                    <div class="assignment-list">
+                        <div class="assignment-item">
+                            <div class="assignment-course">CS101 - Programming</div>
+                            <div class="assignment-name">Assignment 3</div>
+                            <div class="assignment-deadline">
+                                <span class="deadline-icon">📅</span>
+                                <span>Due: Jan 30, 2026</span>
+                                <span class="days-left">2 days left</span>
+                            </div>
+                        </div>
+                        <div class="assignment-item">
+                            <div class="assignment-course">MATH201 - Calculus</div>
+                            <div class="assignment-name">Quiz 2</div>
+                            <div class="assignment-deadline">
+                                <span class="deadline-icon">📅</span>
+                                <span>Due: Jan 31, 2026</span>
+                                <span class="days-left">3 days left</span>
+                            </div>
+                        </div>
+                        <div class="assignment-item">
+                            <div class="assignment-course">ENG101 - Literature</div>
+                            <div class="assignment-name">Essay Project</div>
+                            <div class="assignment-deadline">
+                                <span class="deadline-icon">📅</span>
+                                <span>Due: Feb 5, 2026</span>
+                                <span class="days-left">8 days left</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">📥</span>
+                            <span class="btn-text">Submit Assignment</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">✉️</span>
+                            <span class="btn-text">Message Faculty</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">📋</span>
+                            <span class="btn-text">Course Feedback</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">🆘</span>
+                            <span class="btn-text">Get Support</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>My Enrolled Courses</h3>
+                    <div class="courses-list">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-code">CS101</div>
+                                <div class="course-status enrolled">Enrolled</div>
+                            </div>
+                            <div class="course-title">Introduction to Programming</div>
+                            <div class="course-instructor">👨‍🏫 Dr. Juan dela Cruz</div>
+                            <div class="course-schedule">MWF 9:00 AM - 10:30 AM</div>
+                            <button class="course-btn" onclick="navigateTo('#')">View Materials</button>
+                        </div>
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-code">MATH201</div>
+                                <div class="course-status enrolled">Enrolled</div>
+                            </div>
+                            <div class="course-title">Calculus II</div>
+                            <div class="course-instructor">👩‍🏫 Dr. Maria Santos</div>
+                            <div class="course-schedule">TTh 10:30 AM - 12:00 PM</div>
+                            <button class="course-btn" onclick="navigateTo('#')">View Materials</button>
+                        </div>
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-code">ENG101</div>
+                                <div class="course-status enrolled">Enrolled</div>
+                            </div>
+                            <div class="course-title">Literature & Composition</div>
+                            <div class="course-instructor">👨‍🏫 Prof. Carlo Reyes</div>
+                            <div class="course-schedule">MWF 2:00 PM - 3:30 PM</div>
+                            <button class="course-btn" onclick="navigateTo('#')">View Materials</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

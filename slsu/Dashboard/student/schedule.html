@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Class Schedule - SLSU Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html"><span class="menu-icon">🏠</span>Home</a></li>
+                <li><a href="schedule.html" class="active"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="messages.html"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html"><span class="menu-icon">⭐</span>My Grades</a></li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Home</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="schedule-container">
+                <div class="schedule-header">
+                    <h2>Class Schedule</h2>
+                    <div class="semester-info">Academic Year: 2024-2025 | 1st Semester</div>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active">All Days</button>
+                    <button class="filter-btn">Monday - Wednesday - Friday</button>
+                    <button class="filter-btn">Tuesday - Thursday</button>
+                </div>
+
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Days</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                            <th>Instructor</th>
+                            <th>Units</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="course-code">CS101</td>
+                            <td>Introduction to Programming</td>
+                            <td><span class="day-badge day-mwf">MWF</span></td>
+                            <td><div class="time-slot">08:00 - 09:30 AM</div></td>
+                            <td><div class="room-number">Lab 201</div></td>
+                            <td class="instructor-name">Dr. Maria Santos</td>
+                            <td><span class="units-badge">3 Units</span></td>
+                        </tr>
+                        <tr>
+                            <td class="course-code">MATH205</td>
+                            <td>Discrete Mathematics</td>
+                            <td><span class="day-badge day-tth">TTh</span></td>
+                            <td><div class="time-slot">10:00 - 11:30 AM</div></td>
+                            <td><div class="room-number">Room 305</div></td>
+                            <td class="instructor-name">Engr. Juan Cruz</td>
+                            <td><span class="units-badge">3 Units</span></td>
+                        </tr>
+                        <tr>
+                            <td class="course-code">ENG102</td>
+                            <td>English Communication</td>
+                            <td><span class="day-badge day-mwf">MWF</span></td>
+                            <td><div class="time-slot">10:00 - 11:00 AM</div></td>
+                            <td><div class="room-number">Room 102</div></td>
+                            <td class="instructor-name">Prof. Angela Reyes</td>
+                            <td><span class="units-badge">3 Units</span></td>
+                        </tr>
+                        <tr>
+                            <td class="course-code">CS110</td>
+                            <td>Data Structures</td>
+                            <td><span class="day-badge day-tth">TTh</span></td>
+                            <td><div class="time-slot">01:00 - 02:30 PM</div></td>
+                            <td><div class="room-number">Lab 202</div></td>
+                            <td class="instructor-name">Dr. Marcus Lopez</td>
+                            <td><span class="units-badge">4 Units</span></td>
+                        </tr>
+                        <tr>
+                            <td class="course-code">PHYS110</td>
+                            <td>Physics for IT</td>
+                            <td><span class="day-badge day-mwf">MWF</span></td>
+                            <td><div class="time-slot">01:30 - 02:30 PM</div></td>
+                            <td><div class="room-number">Room 304</div></td>
+                            <td class="instructor-name">Dr. Robert Tan</td>
+                            <td><span class="units-badge">3 Units</span></td>
+                        </tr>
+                        <tr>
+                            <td class="course-code">CS125</td>
+                            <td>Web Development</td>
+                            <td><span class="day-badge day-tth">TTh</span></td>
+                            <td><div class="time-slot">03:00 - 04:30 PM</div></td>
+                            <td><div class="room-number">Lab 203</div></td>
+                            <td class="instructor-name">Engr. Patricia Gomez</td>
+                            <td><span class="units-badge">3 Units</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="schedule-summary">
+                    <div class="summary-card">
+                        <h3>6</h3>
+                        <p>Total Courses</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>19</h3>
+                        <p>Total Units</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>14</h3>
+                        <p>Hours per Week</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

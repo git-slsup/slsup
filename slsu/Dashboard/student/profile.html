@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - SLSU Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html"><span class="menu-icon">🏠</span>Dashboard</a></li>
+                <li><a href="schedule.html"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="messages.html"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html"><span class="menu-icon">⭐</span>My Grades</a></li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Student Profile</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="profile-container">
+                <div class="profile-card">
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+                        <div class="profile-photo-large">👤</div>
+                        <div class="profile-name">CLYDE KILUA PERALTA MAÑAGO</div>
+                        <div class="profile-id">Student ID: 22G-0031</div>
+                    </div>
+
+                    <!-- Profile Body -->
+                    <div class="profile-body">
+                        <!-- Academic Information -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">Academic Information</div>
+                            <div class="profile-row">
+                                <div class="profile-label">Student ID:</div>
+                                <div class="profile-value"><span class="profile-value-highlight">22G-0031</span></div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Course:</div>
+                                <div class="profile-value"><span class="profile-value-highlight">BS Industrial Technology</span></div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Major:</div>
+                                <div class="profile-value">Computer Technology</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Year Level:</div>
+                                <div class="profile-value"><span class="profile-value-highlight">2nd Year</span></div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Enrollment Status:</div>
+                                <div class="profile-value"><span class="enrollment-badge">ENROLLED</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">Personal Information</div>
+                            <div class="profile-row">
+                                <div class="profile-label">Full Name:</div>
+                                <div class="profile-value">Clyde Kilua Peralta Mañago</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Date of Birth:</div>
+                                <div class="profile-value">September 26, 2002</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Gender:</div>
+                                <div class="profile-value">Male</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Nationality:</div>
+                                <div class="profile-value">Filipino</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Civil Status:</div>
+                                <div class="profile-value">Single</div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">Contact Information</div>
+                            <div class="profile-row">
+                                <div class="profile-label">Email:</div>
+                                <div class="profile-value">ckpmanago@slsu.edu.ph</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Phone:</div>
+                                <div class="profile-value">+63 906 123 4567</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Address:</div>
+                                <div class="profile-value">Brgy. Tabing Dagat Gumaca, Quezon 4317</div>
+                            </div>
+                        </div>
+
+                        <!-- Parent/Guardian Information -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">Parent/Guardian Information (Emergency Contact)</div>
+                            <div class="profile-row">
+                                <div class="profile-label">Parent/Guardian Name:</div>
+                                <div class="profile-value">Mrs. Genalyn Mañago</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Relationship:</div>
+                                <div class="profile-value">Mother</div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Contact Number:</div>
+                                <div class="profile-value"><span class="profile-value-highlight">+63 917 234 5678</span></div>
+                            </div>
+                            <div class="profile-row">
+                                <div class="profile-label">Address:</div>
+                                <div class="profile-value">Brgy. Tabing Dagat Gumaca, Quezon 4317</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="profile-actions">
+                            <button class="btn-edit">Edit Profile</button>
+                            <button class="btn-back" onclick="window.history.back()">Go Back</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

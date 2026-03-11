@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southern Luzon State University - Faculty Portal</title>
+    <link rel="stylesheet" href="faculty.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Faculty Portal</div>
+        </div>
+
+        <div class="faculty-info">
+            <div class="faculty-id">FAC-0001</div>
+            <div class="faculty-photo">👨‍🏫</div>
+            <div class="faculty-name">Dr. Juan dela Cruz</div>
+            <div class="faculty-dept">Computer Science Department</div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="faculty.html" class="active"><span class="menu-icon">📊</span>Dashboard</a></li>
+                <li><a href="course-management.html" onclick="toggleSubmenu(event, 'courseMgmt')"><span class="menu-icon">📚</span>Course Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="courseMgmt">
+                        <li><a href="course-management.html"><span class="menu-icon">👁️</span>View My Courses</a></li>
+                        <li><a href="course-management.html"><span class="menu-icon">✏️</span>Edit Course</a></li>
+                        <li><a href="course-management.html"><span class="menu-icon">📄</span>Upload Materials</a></li>
+                        <li><a href="course-management.html"><span class="menu-icon">📝</span>Syllabus</a></li>
+                        <li><a href="course-management.html"><span class="menu-icon">📋</span>Course Resources</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'grading')"><span class="menu-icon">⭐</span>Grade Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="grading">
+                        <li><a href="grade-management.html"><span class="menu-icon">✏️</span>Grade Assignments</a></li>
+                        <li><a href="grade-management.html#gradeQuizzesSection"><span class="menu-icon">📊</span>Grade Quizzes</a></li>
+                        <li><a href="grade-management.html#feedbackSection"><span class="menu-icon">💬</span>Provide Feedback</a></li>
+                        <li><a href="grade-management.html#progressSection"><span class="menu-icon">📈</span>View Student Progress</a></li>
+                        <li><a href="grade-management.html#participationSection"><span class="menu-icon">📉</span>View Participation</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="#"><span class="menu-icon">✉️</span>Send Message</a></li>
+                        <li><a href="#"><span class="menu-icon">📨</span>Inbox</a></li>
+                        <li><a href="#"><span class="menu-icon">📤</span>Sent Messages</a></li>
+                        <li><a href="#"><span class="menu-icon">🔔</span>Send Reminders</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Faculty Dashboard</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <div class="header-icon">⚙️</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <div class="welcome-title">WELCOME</div>
+                    <div class="welcome-title-secondary">Instructor</div>
+                </div>
+            </div>
+
+            <div class="faculty-stats">
+                <div class="stat-box">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Active Courses</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <div class="stat-number">245</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Pending Submissions</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-content">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Unread Messages</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">�</span>
+                            <span class="btn-text">View Courses</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">✏️</span>
+                            <span class="btn-text">Grade Submissions</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">✉️</span>
+                            <span class="btn-text">Send Message</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-text">View Progress</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>My Courses</h3>
+                    <div class="courses-list">
+                        <div class="course-item">
+                            <div class="course-name">CS101 - Introduction to Programming</div>
+                            <div class="course-meta">
+                                <span class="course-students">👥 52 Students</span>
+                                <span class="course-time">MWF 9:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-name">CS201 - Data Structures</div>
+                            <div class="course-meta">
+                                <span class="course-students">👥 48 Students</span>
+                                <span class="course-time">TTh 10:30 AM</span>
+                            </div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-name">CS301 - Web Development</div>
+                            <div class="course-meta">
+                                <span class="course-students">👥 45 Students</span>
+                                <span class="course-time">MWF 2:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Grade Management</h3>
+                    <div class="task-list">
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Grade CS101 Assignments</span>
+                            <span class="task-priority high">High</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Grade CS201 Quizzes</span>
+                            <span class="task-priority high">High</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Provide Student Feedback</span>
+                            <span class="task-priority medium">Medium</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Review Student Progress Reports</span>
+                            <span class="task-priority medium">Medium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>Messaging</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">✉️</span>
+                            <span class="activity-text">New message from John Doe</span>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">✉️</span>
+                            <span class="activity-text">New message from Jane Smith</span>
+                            <span class="activity-time">3 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">✉️</span>
+                            <span class="activity-text">Class announcement sent</span>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">✉️</span>
+                            <span class="activity-text">Message from Department Head</span>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Course Management</h3>
+                    <div class="deadline-list">
+                        <div class="deadline-item">
+                            <div class="deadline-label">Edit Course Content</div>
+                            <div class="deadline-date">📚 View My Courses</div>
+                            <div class="deadline-bar">
+                                <div class="deadline-progress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="deadline-item">
+                            <div class="deadline-label">Upload Course Materials</div>
+                            <div class="deadline-date">📄 5 files uploaded</div>
+                            <div class="deadline-bar">
+                                <div class="deadline-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="deadline-item">
+                            <div class="deadline-label">Course Syllabus</div>
+                            <div class="deadline-date">📝 Updated Feb 1, 2026</div>
+                            <div class="deadline-bar">
+                                <div class="deadline-progress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>Course Statistics</h3>
+                    <div class="stats-info">
+                        <div class="stat-row">
+                            <span class="stat-label">Total Courses:</span>
+                            <span class="stat-value">5</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Total Students Enrolled:</span>
+                            <span class="stat-value">245</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Avg. Class Size:</span>
+                            <span class="stat-value">49</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Course Materials Uploaded:</span>
+                            <span class="stat-value">23</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Student Submissions:</span>
+                            <span class="stat-value">234/245</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

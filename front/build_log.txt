@@ -1,0 +1,13 @@
+﻿
+> slsup-frontend@0.0.0 build
+> tsc -b && vite build
+
+src/pages/admin/AdminSettings.tsx(2,16): error TS6133: 'Bell' is declared but its value is never read.
+src/pages/admin/UserManagement.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/faculty/FacultyAttendance.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/faculty/FacultySyllabusDetails.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/Profile.tsx(2,35): error TS6133: 'MapPin' is declared but its value is never read.
+src/pages/Register.tsx(9,12): error TS6133: 'step' is declared but its value is never read.
+src/pages/Register.tsx(9,18): error TS6133: 'setStep' is declared but its value is never read.
+src/pages/student/StudentAssignments.tsx(7,12): error TS6133: 'submissions' is declared but its value is never read.
+src/pages/student/StudentGrades.tsx(1,8): error TS6133: 'React' is declared but its value is never read.

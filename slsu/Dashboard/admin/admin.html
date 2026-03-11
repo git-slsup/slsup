@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southern Luzon State University - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Admin Panel</div>
+        </div>
+
+        <div class="admin-info">
+            <div class="admin-id">ADM-0001</div>
+            <div class="admin-photo">👨‍💼</div>
+            <div class="admin-name">Administrator</div>
+            <div class="admin-role">System Administrator</div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="admin.html" class="active"><span class="menu-icon">📊</span>Dashboard</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'userMgmt')"><span class="menu-icon">👥</span>User Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="userMgmt">
+                        <li><a href="user-management.html"><span class="menu-icon">➕</span>Create User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">✏️</span>Edit User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">🗑️</span>Delete User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">👥</span>View All Users</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'roleMgmt')"><span class="menu-icon">🔐</span>Role Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="roleMgmt">
+                        <li><a href="role-management.html"><span class="menu-icon">➕</span>Create Role</a></li>
+                        <li><a href="role-management.html"><span class="menu-icon">✏️</span>Assign Role</a></li>
+                        <li><a href="role-management.html"><span class="menu-icon">📋</span>View Roles</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'courseMgmt')"><span class="menu-icon">📚</span>Course Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="courseMgmt">
+                        <li><a href="#"><span class="menu-icon">➕</span>Add Course</a></li>
+                        <li><a href="#"><span class="menu-icon">✏️</span>Edit Course</a></li>
+                        <li><a href="#"><span class="menu-icon">🗑️</span>Remove Course</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View All Courses</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'notifAnno')"><span class="menu-icon">📢</span>Notifications & Announcements<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="notifAnno">
+                        <li><a href="#"><span class="menu-icon">➕</span>Create Announcement</a></li>
+                        <li><a href="#"><span class="menu-icon">✏️</span>Edit Announcement</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View Announcements</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'dataAccess')"><span class="menu-icon">📊</span>Data Access<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="dataAccess">
+                        <li><a href="#"><span class="menu-icon">👤</span>View Student Profiles</a></li>
+                        <li><a href="#"><span class="menu-icon">⭐</span>View Grades</a></li>
+                        <li><a href="#"><span class="menu-icon">📅</span>View Schedules</a></li>
+                        <li><a href="#"><span class="menu-icon">📚</span>Academic Records</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'security')"><span class="menu-icon">🔒</span>Security Settings<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="security">
+                        <li><a href="#"><span class="menu-icon">🔐</span>Password Policies</a></li>
+                        <li><a href="#"><span class="menu-icon">📱</span>Multi-Factor Auth</a></li>
+                        <li><a href="#"><span class="menu-icon">🛡️</span>Access Controls</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'content')"><span class="menu-icon">📁</span>Manage Content<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="content">
+                        <li><a href="#"><span class="menu-icon">📤</span>Upload Materials</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View Content</a></li>
+                        <li><a href="#"><span class="menu-icon">🗑️</span>Delete Content</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <a href="#" class="settings-link"><span class="menu-icon">⚙️</span>Admin Settings</a>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Admin Dashboard</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <div class="header-icon">⚙️</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <div class="welcome-title">WELCOME</div>
+                    <div class="welcome-title-secondary">Administrator</div>
+                </div>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-box">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <div class="stat-number">1,250</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">Active Courses</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📢</div>
+                    <div class="stat-content">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Recent Announcements</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🔒</div>
+                    <div class="stat-content">
+                        <div class="stat-number">✓</div>
+                        <div class="stat-label">System Secure</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">➕</span>
+                            <span class="btn-text">Create User</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">📚</span>
+                            <span class="btn-text">Add Course</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">📢</span>
+                            <span class="btn-text">Post Announcement</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('#')">
+                            <span class="btn-icon">🔒</span>
+                            <span class="btn-text">Security Check</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>System Status</h3>
+                    <div class="system-status">
+                        <div class="status-item">
+                            <span class="status-label">Server Status:</span>
+                            <span class="status-badge online">● Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Database:</span>
+                            <span class="status-badge online">● Connected</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Backup Status:</span>
+                            <span class="status-badge online">● Updated</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Active Sessions:</span>
+                            <span class="status-number">248</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <div class="content-box">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">✅</span>
+                            <span class="activity-text">New user account created</span>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">📝</span>
+                            <span class="activity-text">Course materials updated</span>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">📢</span>
+                            <span class="activity-text">System announcement posted</span>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h3>Pending Tasks</h3>
+                    <div class="task-list">
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Review new user registrations</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Update security policies</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Schedule system maintenance</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span class="task-text">Generate monthly reports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

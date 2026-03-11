@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - SLSU Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .user-table {
+            width: 100%;
+            background-color: white;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .user-table thead {
+            background-color: #1a5f4a;
+            color: white;
+        }
+
+        .user-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .user-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+
+        .user-table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .user-table td {
+            padding: 12px 15px;
+            font-size: 13px;
+        }
+
+        .user-id {
+            font-weight: 600;
+            color: #1a5f4a;
+        }
+
+        .user-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-student {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .badge-faculty {
+            background-color: #ffe0b2;
+            color: #e65100;
+        }
+
+        .badge-admin {
+            background-color: #ffcccc;
+            color: #c62828;
+        }
+
+        .badge-active {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .badge-inactive {
+            background-color: #ffcccc;
+            color: #c62828;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #1976D2;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #da190b;
+        }
+
+        .form-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            color: #1a5f4a;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a5f4a;
+            box-shadow: 0 0 4px rgba(26, 95, 74, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-submit {
+            background-color: #1a5f4a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0f3d2b;
+        }
+
+        .btn-cancel {
+            background-color: #ccc;
+            color: #333;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #999;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #1a5f4a;
+            border-bottom-color: #1a5f4a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .user-table {
+                font-size: 12px;
+            }
+
+            .user-table th,
+            .user-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Admin Panel</div>
+        </div>
+
+        <div class="admin-info">
+            <div class="admin-id">ADM-0001</div>
+            <div class="admin-photo">👨‍💼</div>
+            <div class="admin-name">Administrator</div>
+            <div class="admin-role">System Administrator</div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="admin.html"><span class="menu-icon">📊</span>Dashboard</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'userMgmt')" class="active"><span class="menu-icon">👥</span>User Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="userMgmt" style="display: block;">
+                        <li><a href="user-management.html"><span class="menu-icon">➕</span>Create User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">✏️</span>Edit User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">🗑️</span>Delete User</a></li>
+                        <li><a href="user-management.html"><span class="menu-icon">👥</span>View All Users</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'roleMgmt')"><span class="menu-icon">🔐</span>Role Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="roleMgmt">
+                        <li><a href="role-management.html"><span class="menu-icon">➕</span>Create Role</a></li>
+                        <li><a href="role-management.html"><span class="menu-icon">✏️</span>Assign Role</a></li>
+                        <li><a href="role-management.html"><span class="menu-icon">📋</span>View Roles</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'courseMgmt')"><span class="menu-icon">📚</span>Course Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="courseMgmt">
+                        <li><a href="#"><span class="menu-icon">➕</span>Add Course</a></li>
+                        <li><a href="#"><span class="menu-icon">✏️</span>Edit Course</a></li>
+                        <li><a href="#"><span class="menu-icon">🗑️</span>Remove Course</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View All Courses</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'notifAnno')"><span class="menu-icon">📢</span>Notifications & Announcements<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="notifAnno">
+                        <li><a href="#"><span class="menu-icon">➕</span>Create Announcement</a></li>
+                        <li><a href="#"><span class="menu-icon">✏️</span>Edit Announcement</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View Announcements</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'dataAccess')"><span class="menu-icon">📊</span>Data Access<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="dataAccess">
+                        <li><a href="#"><span class="menu-icon">👤</span>View Student Profiles</a></li>
+                        <li><a href="#"><span class="menu-icon">⭐</span>View Grades</a></li>
+                        <li><a href="#"><span class="menu-icon">📅</span>View Schedules</a></li>
+                        <li><a href="#"><span class="menu-icon">📚</span>Academic Records</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'security')"><span class="menu-icon">🔒</span>Security Settings<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="security">
+                        <li><a href="#"><span class="menu-icon">🔐</span>Password Policies</a></li>
+                        <li><a href="#"><span class="menu-icon">📱</span>Multi-Factor Auth</a></li>
+                        <li><a href="#"><span class="menu-icon">🛡️</span>Access Controls</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'content')"><span class="menu-icon">📁</span>Manage Content<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="content">
+                        <li><a href="#"><span class="menu-icon">📤</span>Upload Materials</a></li>
+                        <li><a href="#"><span class="menu-icon">📋</span>View Content</a></li>
+                        <li><a href="#"><span class="menu-icon">🗑️</span>Delete Content</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <a href="#" class="settings-link"><span class="menu-icon">⚙️</span>Admin Settings</a>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">User Management</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <div class="header-icon">⚙️</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('view')">👥 View All Users</button>
+                <button class="tab-btn" onclick="switchTab('create')">➕ Create User</button>
+                <button class="tab-btn" onclick="switchTab('edit')">✏️ Edit User</button>
+                <button class="tab-btn" onclick="switchTab('delete')">🗑️ Delete User</button>
+            </div>
+
+            <!-- View All Users Tab -->
+            <div id="view" class="tab-content active">
+                <div class="content-box">
+                    <h3>All Users (1,250 Total)</h3>
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Course & Major</th>
+                                <th>Year Level</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="user-id">STU-001</td>
+                                <td>John Doe</td>
+                                <td>BS Information Technology | Major in Web Development</td>
+                                <td>2nd Year</td>
+                                <td><span class="user-badge badge-student">Student</span></td>
+                                <td><span class="user-badge badge-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-small btn-edit" onclick="switchTab('edit')">Edit</button>
+                                        <button class="btn-small btn-delete" onclick="switchTab('delete')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="user-id">FAC-001</td>
+                                <td>Dr. Maria Santos</td>
+                                <td>Department of Computer Science</td>
+                                <td>-</td>
+                                <td><span class="user-badge badge-faculty">Faculty</span></td>
+                                <td><span class="user-badge badge-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-small btn-edit" onclick="switchTab('edit')">Edit</button>
+                                        <button class="btn-small btn-delete" onclick="switchTab('delete')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="user-id">ADM-001</td>
+                                <td>Admin User</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="user-badge badge-admin">Admin</span></td>
+                                <td><span class="user-badge badge-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-small btn-edit" onclick="switchTab('edit')">Edit</button>
+                                        <button class="btn-small btn-delete" onclick="switchTab('delete')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="user-id">STU-002</td>
+                                <td>Jane Smith</td>
+                                <td>BS Industrial Technology | Major in Computer Technology</td>
+                                <td>3rd Year</td>
+                                <td><span class="user-badge badge-student">Student</span></td>
+                                <td><span class="user-badge badge-inactive">Inactive</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-small btn-edit" onclick="switchTab('edit')">Edit</button>
+                                        <button class="btn-small btn-delete" onclick="switchTab('delete')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Create User Tab -->
+            <div id="create" class="tab-content">
+                <div class="form-section">
+                    <h3>Create New User</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" placeholder="Enter first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address </label>
+                                <input type="email" placeholder="user@slsu.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Enter phone number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Username </label>
+                                <input type="text" placeholder="Enter username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password *</label>
+                                <input type="password" placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Role *</label>
+                                <select required>
+                                    <option value="">Select Role</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <select required>
+                                    <option value="">Select Department</option>
+                                    <option value="BSIT-CPT">BS Industrial Technology</option>
+                                    <option value="BSBA-HRM">BS Business Administration</option>
+                                    <option value="BSED-Math">BS Education - Math</option>
+                                </select>
+                                
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-submit">Create User</button>
+                            <button type="button" class="btn-cancel" onclick="switchTab('view')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit User Tab -->
+            <div id="edit" class="tab-content">
+                <div class="form-section">
+                    <h3>Edit User Information</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>User ID (Read-only)</label>
+                                <input type="text" value="STU-001" readonly style="background-color: #f0f0f0; cursor: not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label>Search User</label>
+                                <input type="text" placeholder="Enter user ID or email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="Enter first name" value="John">
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Enter last name" value="Doe">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="user@slsu.edu" value="john.doe@slsu.edu">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Enter phone number" value="09123456789">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select>
+                                    <option value="student" selected>Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select>
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-submit">Save Changes</button>
+                            <button type="button" class="btn-cancel" onclick="switchTab('view')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete User Tab -->
+            <div id="delete" class="tab-content">
+                <div class="form-section">
+                    <h3>Delete User Account</h3>
+                    <div style="background-color: #fff3e0; padding: 15px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #ff9800;">
+                        <strong>⚠️ Warning:</strong> Deleting a user account is permanent and cannot be undone. All associated data will be archived.
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label>User ID to Delete *</label>
+                            <input type="text" placeholder="Enter user ID or email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmation Password *</label>
+                            <input type="password" placeholder="Enter your password to confirm" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" required> I understand this action cannot be reversed
+                            </label>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-submit" style="background-color: #f44336;">Delete User Account</button>
+                            <button type="button" class="btn-cancel" onclick="switchTab('view')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

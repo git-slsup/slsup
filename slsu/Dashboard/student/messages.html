@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - SLSU Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+    <style>
+        .messages-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            gap: 20px;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .messages-sidebar {
+            width: 300px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages-sidebar-header {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+        }
+
+        .messages-sidebar-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #1a5f4a;
+        }
+
+        .messages-search {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .messages-search input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .messages-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .message-contact {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .message-contact:hover {
+            background-color: #f5f5f5;
+        }
+
+        .message-contact.active {
+            background-color: #e8f5f1;
+            border-left: 4px solid #1a5f4a;
+            padding-left: 11px;
+        }
+
+        .contact-avatar {
+            width: 45px;
+            height: 45px;
+            background-color: #1a5f4a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .contact-preview {
+            font-size: 12px;
+            color: #999;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .unread-badge {
+            background-color: #1a5f4a;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .messages-main {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f9f9f9;
+        }
+
+        .messages-header-info h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .messages-header-info p {
+            margin: 3px 0 0 0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .messages-header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: #f5f5f5;
+        }
+
+        .messages-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .no-conversation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .message-item {
+            display: flex;
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-item.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 60%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            word-wrap: break-word;
+        }
+
+        .message-item.received .message-bubble {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .message-item.sent .message-bubble {
+            background-color: #1a5f4a;
+            color: white;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .messages-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+        }
+
+        .message-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input-group textarea {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            resize: none;
+            max-height: 100px;
+        }
+
+        .message-input-group textarea:focus {
+            outline: none;
+            border-color: #1a5f4a;
+        }
+
+        .btn-send {
+            padding: 10px 20px;
+            background-color: #1a5f4a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-send:hover {
+            background-color: #154a39;
+        }
+
+        .btn-send:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .compose-button {
+            padding: 12px 15px;
+            background-color: #1a5f4a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 15px;
+            transition: background-color 0.2s;
+            width: calc(100% - 30px);
+        }
+
+        .compose-button:hover {
+            background-color: #154a39;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #1a5f4a;
+            font-size: 20px;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a5f4a;
+            box-shadow: 0 0 0 2px rgba(26, 95, 74, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-cancel:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-send-inquiry {
+            padding: 10px 20px;
+            background-color: #1a5f4a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-send-inquiry:hover {
+            background-color: #154a39;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html"><span class="menu-icon">🏠</span>Home</a></li>
+                <li><a href="schedule.html"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="messages.html" class="active"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging" style="display: block;">
+                        <li><a href="messages.html" style="color: #1a5f4a;"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html"><span class="menu-icon">⭐</span>My Grades</a></li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Messages</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="messages-container">
+            <!-- Messages Sidebar -->
+            <div class="messages-sidebar">
+                <div class="messages-sidebar-header">
+                    <h3>Conversations</h3>
+                </div>
+                <div class="messages-search">
+                    <input type="text" id="searchTeacher" placeholder="Search teachers...">
+                </div>
+                <button class="compose-button" onclick="openComposeModal()">+ New Message</button>
+                <div class="messages-list" id="messagesList">
+                    <!-- Message contacts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Messages Main Area -->
+            <div class="messages-main">
+                <div id="chatArea">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💬</div>
+                        <p>Select a conversation or start a new one</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compose Message Modal -->
+    <div id="composeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Message</h2>
+                <span class="close-btn" onclick="closeComposeModal()">&times;</span>
+            </div>
+            <form onsubmit="sendNewMessage(event)">
+                <div class="form-group">
+                    <label for="teacherSelect">Select Teacher:</label>
+                    <select id="teacherSelect" required>
+                        <option value="">-- Choose a teacher --</option>
+                        <option value="1">Dr. Maria Santos - Data Structures</option>
+                        <option value="2">Prof. Juan dela Cruz - Web Development</option>
+                        <option value="3">Engr. Ana Reyes - Database Design</option>
+                        <option value="4">Dr. Carlos Gonzales - Software Engineering</option>
+                        <option value="5">Prof. Lisa Tan - Mobile Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subjectInput">Subject:</label>
+                    <input type="text" id="subjectInput" placeholder="Enter subject..." required>
+                </div>
+                <div class="form-group">
+                    <label for="messageInput">Message:</label>
+                    <textarea id="messageInput" placeholder="Type your inquiry or message..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeComposeModal()">Cancel</button>
+                    <button type="submit" class="btn-send-inquiry">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for conversations
+        const conversations = [
+            {
+                id: 1,
+                teacherName: "Dr. Maria Santos",
+                course: "Data Structures",
+                avatar: "📚",
+                unread: 2,
+                messages: [
+                    { sent: false, text: "Hi! I've reviewed your assignment. You need to revise the sorting algorithm.", time: "10:30 AM" },
+                    { sent: false, text: "The time complexity should be O(n log n)", time: "10:35 AM" },
+                    { sent: true, text: "Thank you, I'll revise it.", time: "11:00 AM" },
+                    { sent: true, text: "I have a question about the merge sort implementation.", time: "2:15 PM" },
+                ]
+            },
+            {
+                id: 2,
+                teacherName: "Prof. Juan dela Cruz",
+                course: "Web Development",
+                avatar: "🌐",
+                unread: 0,
+                messages: [
+                    { sent: false, text: "Good morning! Can you help me understand the React hooks?", time: "9:15 AM" },
+                    { sent: true, text: "Sure! I'll join office hours tomorrow at 3 PM", time: "9:45 AM" },
+                ]
+            },
+            {
+                id: 3,
+                teacherName: "Engr. Ana Reyes",
+                course: "Database Design",
+                avatar: "🗄️",
+                unread: 0,
+                messages: [
+                    { sent: false, text: "Don't forget to submit the ER diagram by Friday.", time: "8:00 AM" },
+                    { sent: true, text: "Got it! Will submit on time.", time: "8:30 AM" },
+                ]
+            },
+            {
+                id: 4,
+                teacherName: "Dr. Carlos Gonzales",
+                course: "Software Engineering",
+                avatar: "⚙️",
+                unread: 1,
+                messages: [
+                    { sent: false, text: "The project proposal looks good. Please add more details in the requirements section.", time: "1:20 PM" },
+                ]
+            },
+        ];
+
+        let currentConversationId = null;
+
+        // Load messages on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConversationsList();
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('composeModal');
+                if (event.target === modal) {
+                    closeComposeModal();
+                }
+            }
+        });
+
+        function loadConversationsList() {
+            const messagesList = document.getElementById('messagesList');
+            messagesList.innerHTML = '';
+
+            conversations.forEach(conv => {
+                const contactDiv = document.createElement('div');
+                contactDiv.className = 'message-contact' + (currentConversationId === conv.id ? ' active' : '');
+                contactDiv.onclick = () => selectConversation(conv.id);
+
+                const unreadHTML = conv.unread > 0 ? `<div class="unread-badge">${conv.unread}</div>` : '';
+
+                contactDiv.innerHTML = `
+                    <div class="contact-avatar">${conv.avatar}</div>
+                    <div class="contact-info">
+                        <div class="contact-name">${conv.teacherName}</div>
+                        <div class="contact-preview">${conv.course}</div>
+                    </div>
+                    ${unreadHTML}
+                `;
+
+                messagesList.appendChild(contactDiv);
+            });
+        }
+
+        function selectConversation(id) {
+            currentConversationId = id;
+            loadConversationsList();
+            displayConversation(id);
+        }
+
+        function displayConversation(id) {
+            const conversation = conversations.find(c => c.id === id);
+            if (!conversation) return;
+
+            const chatArea = document.getElementById('chatArea');
+            
+            let messagesHTML = `
+                <div class="messages-header">
+                    <div class="messages-header-info">
+                        <h2>${conversation.teacherName}</h2>
+                        <p>${conversation.course}</p>
+                    </div>
+                    <div class="messages-header-actions">
+                        <button class="btn-action">📞</button>
+                        <button class="btn-action">ℹ️</button>
+                    </div>
+                </div>
+                <div class="messages-content" id="messagesContent">
+            `;
+
+            conversation.messages.forEach(msg => {
+                const timeClass = msg.sent ? 'sent' : 'received';
+                messagesHTML += `
+                    <div class="message-item ${timeClass}">
+                        <div>
+                            <div class="message-bubble">${msg.text}</div>
+                            <div class="message-time">${msg.time}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            messagesHTML += `
+                </div>
+                <div class="messages-footer">
+                    <div class="message-input-group">
+                        <textarea id="messageText" placeholder="Type your message..." style="max-height: 80px;"></textarea>
+                        <button class="btn-send" onclick="sendMessage(${id})">Send</button>
+                    </div>
+                </div>
+            `;
+
+            chatArea.innerHTML = messagesHTML;
+            
+            // Focus on message input
+            document.getElementById('messageText').focus();
+        }
+
+        function sendMessage(id) {
+            const messageText = document.getElementById('messageText').value.trim();
+            if (messageText === '') return;
+
+            const conversation = conversations.find(c => c.id === id);
+            if (conversation) {
+                conversation.messages.push({
+                    sent: true,
+                    text: messageText,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                });
+
+                displayConversation(id);
+                
+                // Scroll to bottom
+                setTimeout(() => {
+                    const messagesContent = document.getElementById('messagesContent');
+                    messagesContent.scrollTop = messagesContent.scrollHeight;
+                }, 100);
+            }
+        }
+
+        function openComposeModal() {
+            document.getElementById('composeModal').style.display = 'block';
+        }
+
+        function closeComposeModal() {
+            document.getElementById('composeModal').style.display = 'none';
+            document.getElementById('teacherSelect').value = '';
+            document.getElementById('subjectInput').value = '';
+            document.getElementById('messageInput').value = '';
+        }
+
+        function sendNewMessage(event) {
+            event.preventDefault();
+            
+            const teacherSelect = document.getElementById('teacherSelect').value;
+            const subject = document.getElementById('subjectInput').value;
+            const message = document.getElementById('messageInput').value;
+
+            // Find the selected teacher
+            const teachers = [
+                { id: 1, name: "Dr. Maria Santos", course: "Data Structures", avatar: "📚" },
+                { id: 2, name: "Prof. Juan dela Cruz", course: "Web Development", avatar: "🌐" },
+                { id: 3, name: "Engr. Ana Reyes", course: "Database Design", avatar: "🗄️" },
+                { id: 4, name: "Dr. Carlos Gonzales", course: "Software Engineering", avatar: "⚙️" },
+                { id: 5, name: "Prof. Lisa Tan", course: "Mobile Development", avatar: "📱" },
+            ];
+
+            const selectedTeacher = teachers.find(t => t.id == teacherSelect);
+
+            // Check if conversation already exists
+            let conversation = conversations.find(c => c.teacherName === selectedTeacher.name);
+
+            if (!conversation) {
+                conversation = {
+                    id: conversations.length + 1,
+                    teacherName: selectedTeacher.name,
+                    course: selectedTeacher.course,
+                    avatar: selectedTeacher.avatar,
+                    unread: 0,
+                    messages: []
+                };
+                conversations.push(conversation);
+            }
+
+            // Add new message
+            conversation.messages.push({
+                sent: true,
+                text: `${subject}\n\n${message}`,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            closeComposeModal();
+            selectConversation(conversation.id);
+        }
+
+        // Search functionality
+        document.getElementById('searchTeacher').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const contacts = document.querySelectorAll('.message-contact');
+
+            contacts.forEach(contact => {
+                const teacherName = contact.querySelector('.contact-name').textContent.toLowerCase();
+                const course = contact.querySelector('.contact-preview').textContent.toLowerCase();
+
+                if (teacherName.includes(searchTerm) || course.includes(searchTerm)) {
+                    contact.style.display = '';
+                } else {
+                    contact.style.display = 'none';
+                }
+            });
+        });
+
+        // Toggle submenu function
+        function toggleSubmenu(event, menuId) {
+            event.preventDefault();
+            const submenu = document.getElementById(menuId);
+            if (submenu) {
+                submenu.style.display = submenu.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

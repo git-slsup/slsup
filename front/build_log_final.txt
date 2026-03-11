@@ -1,0 +1,5 @@
+﻿
+> slsup-frontend@0.0.0 build
+> tsc -b && vite build
+
+src/pages/student/StudentAssignments.tsx(28,17): error TS2552: Cannot find name 'setSubmissions'. Did you mean 'mySubmissions'?

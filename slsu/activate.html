@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Account - SLSU Student Portal</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .activate-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .activate-form-section {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .activate-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .university-logos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .activate-header h1 {
+            font-size: 28px;
+            color: #1a5f4a;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .activate-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: none;
+            background-color: #e8e8e8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background-color: #d8d8d8;
+        }
+
+        .activate-button-submit {
+            padding: 14px;
+            background-color: #1a5f4a;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .activate-button-submit:hover {
+            background-color: #1a5f4a;
+        }
+
+        .back-link {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .back-link a {
+            color: #0099ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link a:hover {
+            color: #0077cc;
+        }
+
+        .promo-section-activate {
+            flex: 1;
+            background: linear-gradient(135deg, #1a5f4a 0%, #030d0a 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .promo-content-activate h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .promo-content-activate p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .activate-info-button {
+            padding: 14px 40px;
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .activate-info-button:hover {
+            background-color: white;
+            color: #1a5f4a;
+        }
+
+        .login-link-activate {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link-activate a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .login-link-activate a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .activate-container {
+                flex-direction: column;
+            }
+
+            .activate-form-section {
+                padding: 40px 20px;
+            }
+
+            .promo-section-activate {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="activate-container">
+        <!-- Activate Form Section -->
+        <div class="activate-form-section">
+            <div class="activate-header">
+                <div class="university-logos">
+                    <img src="images/slsu-main.png" alt="SLSU Lucban Logo" style="width: 68px;height: 68px;" class="logo">
+                    <img src="images/slsu-gumaca.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+                </div>
+                <h1>Activate Account</h1>
+            </div>
+
+            <form class="activate-form" onsubmit="handleActivateAccount(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="ID Number" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" placeholder="Account Recovery Code" required>
+                </div>
+
+                <button type="submit" class="activate-button-submit">ACTIVATE ACCOUNT</button>
+            </form>
+        </div>
+
+        <!-- Promo Section -->
+        <div class="promo-section-activate">
+            <div class="promo-content-activate">
+                <h2>Welcome!</h2>
+                <p>Activate your account to access the SLSU Student Portal and manage your academic journey</p>
+                <button class="activate-info-button" onclick="window.location.href='index.html'">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleActivateAccount(event) {
+            event.preventDefault();
+            alert('Account activation in progress. Please wait...');
+            // Add your activation logic here
+        }
+
+        function scrollToForm() {
+            document.querySelector('.activate-form').focus();
+        }
+    </script>
+</body>
+</html>

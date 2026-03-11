@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Management - Southern Luzon State University Faculty Portal</title>
+    <link rel="stylesheet" href="faculty.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Faculty Portal</div>
+        </div>
+
+        <div class="faculty-info">
+            <div class="faculty-id">FAC-0001</div>
+            <div class="faculty-photo">👨‍🏫</div>
+            <div class="faculty-name">Dr. Juan dela Cruz</div>
+            <div class="faculty-dept">Computer Science Department</div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="faculty.html"><span class="menu-icon">📊</span>Dashboard</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'courseMgmt')"><span class="menu-icon">📚</span>Course Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="courseMgmt">
+                        <li><a href="course-management.html"><span class="menu-icon">👁️</span>View My Courses</a></li>
+                        <li><a href="course-management.html#editCourseSection"><span class="menu-icon">✏️</span>Edit Course</a></li>
+                        <li><a href="course-management.html#uploadSection"><span class="menu-icon">📄</span>Upload Materials</a></li>
+                        <li><a href="course-management.html#syllabusSection"><span class="menu-icon">📝</span>Syllabus</a></li>
+                        <li><a href="course-management.html#resourcesSection"><span class="menu-icon">📋</span>Course Resources</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'grading')" class="active"><span class="menu-icon">⭐</span>Grade Management<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="grading" style="display: block;">
+                        <li><a href="grade-management.html" class="active"><span class="menu-icon">✏️</span>Grade Assignments</a></li>
+                        <li><a href="#gradeQuizzesSection"><span class="menu-icon">📊</span>Grade Quizzes</a></li>
+                        <li><a href="#feedbackSection"><span class="menu-icon">💬</span>Provide Feedback</a></li>
+                        <li><a href="#progressSection"><span class="menu-icon">📈</span>View Student Progress</a></li>
+                        <li><a href="#participationSection"><span class="menu-icon">📉</span>View Participation</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="#"><span class="menu-icon">✉️</span>Send Message</a></li>
+                        <li><a href="#"><span class="menu-icon">📨</span>Inbox</a></li>
+                        <li><a href="#"><span class="menu-icon">📤</span>Sent Messages</a></li>
+                        <li><a href="#"><span class="menu-icon">🔔</span>Send Reminders</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Grade Management</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <div class="header-icon">⚙️</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Grade Assignments Section -->
+            <div class="content-box">
+                <h3>✏️ Grade Assignments</h3>
+                <div class="task-list">
+                    <div class="form-group">
+                        <label for="assignmentCourse">Select Course:</label>
+                        <select id="assignmentCourse" onchange="loadAssignments()">
+                            <option value="">-- Choose a Course --</option>
+                            <option value="CS101">CS101 - Introduction to Programming</option>
+                            <option value="CS201">CS201 - Data Structures</option>
+                            <option value="CS301">CS301 - Web Development</option>
+                            <option value="CS401">CS401 - Database Management Systems</option>
+                            <option value="CS501">CS501 - Software Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentSelect">Select Assignment:</label>
+                        <select id="assignmentSelect" onchange="loadAssignmentDetails()">
+                            <option value="">-- Choose an Assignment --</option>
+                            <option value="assignment1">Assignment 1 - Basic Syntax</option>
+                            <option value="assignment2">Assignment 2 - Functions</option>
+                            <option value="assignment3">Assignment 3 - Arrays & Lists</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 20px;">
+                        <h4 style="margin-top: 0;">Student Submissions</h4>
+                        <div class="student-grade-item">
+                            <div class="student-info">
+                                <div class="student-name">John Doe</div>
+                                <div class="student-id">STU-001 | Submitted: Feb 1, 2026</div>
+                            </div>
+                            <div class="grade-input-group">
+                                <input type="number" placeholder="Grade" min="0" max="100" class="grade-input">
+                                <button class="action-btn" onclick="saveGrade(event)">
+                                    <span class="btn-icon">💾</span>
+                                    <span class="btn-text">Save</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="student-grade-item">
+                            <div class="student-info">
+                                <div class="student-name">Jane Smith</div>
+                                <div class="student-id">STU-002 | Submitted: Feb 1, 2026</div>
+                            </div>
+                            <div class="grade-input-group">
+                                <input type="number" placeholder="Grade" min="0" max="100" class="grade-input">
+                                <button class="action-btn" onclick="saveGrade(event)">
+                                    <span class="btn-icon">💾</span>
+                                    <span class="btn-text">Save</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="student-grade-item">
+                            <div class="student-info">
+                                <div class="student-name">Robert Johnson</div>
+                                <div class="student-id">STU-003 | Submitted: Jan 31, 2026</div>
+                            </div>
+                            <div class="grade-input-group">
+                                <input type="number" placeholder="Grade" min="0" max="100" class="grade-input">
+                                <button class="action-btn" onclick="saveGrade(event)">
+                                    <span class="btn-icon">💾</span>
+                                    <span class="btn-text">Save</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="student-grade-item">
+                            <div class="student-info">
+                                <div class="student-name">Maria Garcia</div>
+                                <div class="student-id">STU-004 | Submitted: Jan 30, 2026</div>
+                            </div>
+                            <div class="grade-input-group">
+                                <input type="number" placeholder="Grade" min="0" max="100" class="grade-input">
+                                <button class="action-btn" onclick="saveGrade(event)">
+                                    <span class="btn-icon">💾</span>
+                                    <span class="btn-text">Save</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <!-- Grade Quizzes Section -->
+                <div class="content-box" id="gradeQuizzesSection">
+                    <h3>📊 Grade Quizzes</h3>
+                    <div class="task-list">
+                        <div class="form-group">
+                            <label for="quizCourse">Select Course:</label>
+                            <select id="quizCourse" onchange="loadQuizzes()">
+                                <option value="">-- Choose a Course --</option>
+                                <option value="CS101">CS101 - Introduction to Programming</option>
+                                <option value="CS201">CS201 - Data Structures</option>
+                                <option value="CS301">CS301 - Web Development</option>
+                                <option value="CS401">CS401 - Database Management Systems</option>
+                                <option value="CS501">CS501 - Software Engineering</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quizSelect">Select Quiz:</label>
+                            <select id="quizSelect">
+                                <option value="">-- Choose a Quiz --</option>
+                                <option value="quiz1">Quiz 1 - Variables & Data Types</option>
+                                <option value="quiz2">Quiz 2 - Control Structures</option>
+                                <option value="quiz3">Quiz 3 - Functions & Scope</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 20px;">
+                            <div class="activity-item">
+                                <span class="activity-icon">👤</span>
+                                <span class="activity-text">John Doe - Score: 85/100</span>
+                                <span class="activity-time">Completed: Feb 1, 2026</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">👤</span>
+                                <span class="activity-text">Jane Smith - Score: 92/100</span>
+                                <span class="activity-time">Completed: Feb 1, 2026</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">👤</span>
+                                <span class="activity-text">Robert Johnson - Score: 78/100</span>
+                                <span class="activity-time">Completed: Jan 31, 2026</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">👤</span>
+                                <span class="activity-text">Maria Garcia - Score: 88/100</span>
+                                <span class="activity-time">Completed: Jan 30, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Provide Feedback Section -->
+                <div class="content-box" id="feedbackSection">
+                    <h3>💬 Provide Feedback</h3>
+                    <div class="task-list">
+                        <div class="form-group">
+                            <label for="feedbackCourse">Select Course:</label>
+                            <select id="feedbackCourse">
+                                <option value="">-- Choose a Course --</option>
+                                <option value="CS101">CS101 - Introduction to Programming</option>
+                                <option value="CS201">CS201 - Data Structures</option>
+                                <option value="CS301">CS301 - Web Development</option>
+                                <option value="CS401">CS401 - Database Management Systems</option>
+                                <option value="CS501">CS501 - Software Engineering</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackStudent">Select Student:</label>
+                            <select id="feedbackStudent">
+                                <option value="">-- Choose a Student --</option>
+                                <option value="STU-001">John Doe</option>
+                                <option value="STU-002">Jane Smith</option>
+                                <option value="STU-003">Robert Johnson</option>
+                                <option value="STU-004">Maria Garcia</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackText">Feedback:</label>
+                            <textarea id="feedbackText" placeholder="Enter your feedback for the student..."></textarea>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button class="action-btn" onclick="sendFeedback()">
+                                <span class="btn-icon">✉️</span>
+                                <span class="btn-text">Send Feedback</span>
+                            </button>
+                            <button class="action-btn" onclick="clearFeedback()">
+                                <span class="btn-icon">❌</span>
+                                <span class="btn-text">Clear</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-sections">
+                <!-- View Student Progress Section -->
+                <div class="content-box" id="progressSection">
+                    <h3>📈 View Student Progress</h3>
+                    <div class="task-list">
+                        <div class="form-group">
+                            <label for="progressCourse">Select Course:</label>
+                            <select id="progressCourse" onchange="loadProgressData()">
+                                <option value="">-- Choose a Course --</option>
+                                <option value="CS101">CS101 - Introduction to Programming</option>
+                                <option value="CS201">CS201 - Data Structures</option>
+                                <option value="CS301">CS301 - Web Development</option>
+                                <option value="CS401">CS401 - Database Management Systems</option>
+                                <option value="CS501">CS501 - Software Engineering</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span class="progress-name">John Doe (STU-001)</span>
+                                    <span class="progress-score">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span class="progress-name">Jane Smith (STU-002)</span>
+                                    <span class="progress-score">92%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span class="progress-name">Robert Johnson (STU-003)</span>
+                                    <span class="progress-score">78%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span class="progress-name">Maria Garcia (STU-004)</span>
+                                    <span class="progress-score">88%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span class="progress-name">Carlos Rodriguez (STU-005)</span>
+                                    <span class="progress-score">75%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Participation Section -->
+                <div class="content-box" id="participationSection">
+                    <h3>📉 View Participation</h3>
+                    <div class="task-list">
+                        <div class="form-group">
+                            <label for="participationCourse">Select Course:</label>
+                            <select id="participationCourse">
+                                <option value="">-- Choose a Course --</option>
+                                <option value="CS101">CS101 - Introduction to Programming</option>
+                                <option value="CS201">CS201 - Data Structures</option>
+                                <option value="CS301">CS301 - Web Development</option>
+                                <option value="CS401">CS401 - Database Management Systems</option>
+                                <option value="CS501">CS501 - Software Engineering</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <div class="participation-item">
+                                <div class="participation-header">
+                                    <span class="participation-name">John Doe</span>
+                                    <span class="participation-badge high">⭐ Active</span>
+                                </div>
+                                <div class="participation-stats">
+                                    <span>👥 Discussions: 12</span>
+                                    <span>📝 Posts: 8</span>
+                                    <span>💬 Replies: 15</span>
+                                </div>
+                            </div>
+
+                            <div class="participation-item">
+                                <div class="participation-header">
+                                    <span class="participation-name">Jane Smith</span>
+                                    <span class="participation-badge high">⭐ Very Active</span>
+                                </div>
+                                <div class="participation-stats">
+                                    <span>👥 Discussions: 18</span>
+                                    <span>📝 Posts: 14</span>
+                                    <span>💬 Replies: 22</span>
+                                </div>
+                            </div>
+
+                            <div class="participation-item">
+                                <div class="participation-header">
+                                    <span class="participation-name">Robert Johnson</span>
+                                    <span class="participation-badge medium">🔶 Moderate</span>
+                                </div>
+                                <div class="participation-stats">
+                                    <span>👥 Discussions: 6</span>
+                                    <span>📝 Posts: 4</span>
+                                    <span>💬 Replies: 8</span>
+                                </div>
+                            </div>
+
+                            <div class="participation-item">
+                                <div class="participation-header">
+                                    <span class="participation-name">Maria Garcia</span>
+                                    <span class="participation-badge high">⭐ Active</span>
+                                </div>
+                                <div class="participation-stats">
+                                    <span>👥 Discussions: 10</span>
+                                    <span>📝 Posts: 7</span>
+                                    <span>💬 Replies: 13</span>
+                                </div>
+                            </div>
+
+                            <div class="participation-item">
+                                <div class="participation-header">
+                                    <span class="participation-name">Carlos Rodriguez</span>
+                                    <span class="participation-badge low">🔴 Low</span>
+                                </div>
+                                <div class="participation-stats">
+                                    <span>👥 Discussions: 2</span>
+                                    <span>📝 Posts: 1</span>
+                                    <span>💬 Replies: 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function loadAssignments() {
+            const course = document.getElementById('assignmentCourse').value;
+            if (course) {
+                alert(`Loading assignments for ${course}`);
+            }
+        }
+
+        function loadAssignmentDetails() {
+            const assignment = document.getElementById('assignmentSelect').value;
+            if (assignment) {
+                alert(`Loading details for ${assignment}`);
+            }
+        }
+
+        function saveGrade(event) {
+            const input = event.target.closest('.grade-input-group').querySelector('.grade-input');
+            const grade = input.value;
+            if (grade === '' || grade < 0 || grade > 100) {
+                alert('Please enter a valid grade (0-100)');
+                return;
+            }
+            alert(`Grade ${grade} has been saved successfully!`);
+            input.value = '';
+        }
+
+        function loadQuizzes() {
+            const course = document.getElementById('quizCourse').value;
+            if (course) {
+                alert(`Loading quizzes for ${course}`);
+            }
+        }
+
+        function sendFeedback() {
+            const student = document.getElementById('feedbackStudent').value;
+            const feedback = document.getElementById('feedbackText').value;
+            if (!student || feedback.trim() === '') {
+                alert('Please select a student and enter feedback');
+                return;
+            }
+            alert(`Feedback has been sent to ${student}!`);
+            clearFeedback();
+        }
+
+        function clearFeedback() {
+            document.getElementById('feedbackCourse').value = '';
+            document.getElementById('feedbackStudent').value = '';
+            document.getElementById('feedbackText').value = '';
+        }
+
+        function loadProgressData() {
+            const course = document.getElementById('progressCourse').value;
+            if (course) {
+                alert(`Loading progress for ${course}`);
+            }
+        }
+    </script>
+</body>
+</html>

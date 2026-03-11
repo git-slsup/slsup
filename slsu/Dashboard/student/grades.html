@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Grades - SLSU Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+    
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html"><span class="menu-icon">🏠</span>Home</a></li>
+                <li><a href="schedule.html"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="messages.html"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html" class="active"><span class="menu-icon">⭐</span>My Grades</a></li>
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Home</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="grades-container">
+                <div class="grades-document">
+                    <!-- Document Header -->
+                    <div class="document-header">
+                        <div class="university-name">Republic of the Philippines</div>
+                        <h1>SOUTHERN LUZON STATE UNIVERSITY</h1>
+                        <div class="document-title">SUMMARY OF GRADES</div>
+                        <div class="semester-info">1st Semester, 2023 - 2024</div>
+                    </div>
+
+                    <!-- Student Details -->
+                    <div class="student-details">
+                        <p><label>Student No:</label> <strong>22G-0031</strong></p>
+                        <p><label>Student Name:</label> <strong>CLYDE KILUA PERALTA MAÑAGO</strong></p>
+                        <p><label>Course:</label> <strong>BSIT CPT 2020</strong></p>
+                        <p><label>Major:</label> <strong>Computer Technology</strong></p>
+                    </div>
+
+                    <!-- Grades Table -->
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Section</th>
+                                <th>Units</th>
+                                <th>Grade</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="subject-name">GEC13 - Literature of the Philippines</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">3.00</td>
+                                <td class="grade-cell">2.00</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">CPT05 - Computer Programming and Operating System (lab)</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">5.00</td>
+                                <td class="grade-cell">1.50</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">GEC06 - Purposive Communication</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">3.00</td>
+                                <td class="grade-cell">1.50</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">CPT06 - Computer Control System and Machine</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">3.00</td>
+                                <td class="grade-cell">1.75</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">GEC05 - Mathematics in the Modern World</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">3.00</td>
+                                <td class="grade-cell">1.75</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">PE003 - Individual/Dual Sports/Games</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">2.00</td>
+                                <td class="grade-cell">1.50</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                            <tr>
+                                <td class="subject-name">GEC07 - Art Appreciation</td>
+                                <td class="section-cell">CB</td>
+                                <td class="units-cell">3.00</td>
+                                <td class="grade-cell">2.00</td>
+                                <td class="remark-cell">Passed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Qualification Message -->
+                    <div class="qualification-message">
+                        ✓ You are qualified for READMISSION!
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="grades-summary">
+                        <div class="summary-card">
+                            <h3>7</h3>
+                            <p>Total Subjects</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>22.00</h3>
+                            <p>Total Units</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>1.64</h3>
+                            <p>GPA</p>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <strong>Grade Scale:</strong> 1.0-1.25 (Excellent) | 1.5-1.75 (Very Good) | 2.0-2.25 (Good) | 2.5-2.75 (Satisfactory) | 3.0-4.0 (Passed) | 5.0 (Failed)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        function navigateTo(url) {
+            if (url !== '#') {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

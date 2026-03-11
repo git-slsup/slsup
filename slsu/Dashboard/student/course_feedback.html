@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback - SLSU Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+    <style>
+        .feedback-container {
+            padding: 20px;
+            background-color: #f5f5f5;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .feedback-header {
+            margin-bottom: 30px;
+        }
+
+        .feedback-header h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feedback-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .feedback-form-wrapper {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .modal-content {
+            margin-bottom: 200px;
+            margin-top: 350px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a5f4a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 74, 0.1);
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .rating-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .rating-btn:hover {
+            border-color: #1a5f4a;
+            background-color: #f0f0f0;
+        }
+
+        .rating-btn.active {
+            border-color: #1a5f4a;
+            background-color: #1a5f4a;
+            color: white;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn-submit {
+            padding: 12px 30px;
+            background-color: #1a5f4a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #154a39;
+        }
+
+        .btn-cancel {
+            padding: 12px 30px;
+            background-color: #e0e0e0;
+            color: #333;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #d0d0d0;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .required-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="/images/slsu-gumaca1.png" alt="SLSU Gumaca Logo" style="width: 68px;height: 68px;" class="logo">
+            <div class="logo-title">Southern Luzon State University Gumaca</div>
+            <div class="logo-subtitle">Student Portal</div>
+        </div>
+
+        <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="student-info">
+                <div class="student-id">22G-0031</div>
+                <div class="student-photo">👤</div>
+                <div class="student-name">Clyde Kilua P. Mañago</div>
+                <div class="student-course">BSIT-CPT</div>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search menu...">
+        </div>
+
+        <div class="menu-label">Menu</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="student.html"><span class="menu-icon">🏠</span>Home</a></li>
+                <li><a href="schedule.html"><span class="menu-icon">📅</span>My Class Schedule</a></li>
+                <li><a href="#" onclick="toggleSubmenu(event, 'messaging')"><span class="menu-icon">💬</span>Messaging<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="messaging">
+                        <li><a href="messages.html"><span class="menu-icon">✉️</span>Messages</a></li>
+                    </ul>
+                </li>
+                 <li><a href="grades.html"><span class="menu-icon">⭐</span>My Grades</a></li>
+
+            </ul>
+        </nav>
+
+        <div class="bottom-menu">
+            <li><a href="#" onclick="toggleSubmenu(event, 'support')"><span class="menu-icon">🤝</span> Student Support<span class="arrow">▼</span></a>
+                    <ul class="submenu" id="support">
+                        <li><a href="support.html"><span class="menu-icon">🆘</span>Get Help</a></li>
+                        <li><a href="course_feedback.html" style="color: #1a5f4a;"><span class="menu-icon">⭐</span>Course Feedback</a></li>
+                        <li><a href="technical_support.html"><span class="menu-icon">🔧</span>Technical Support</a></li>
+                    </ul>
+                </li>
+            <a href="/index.html" class="signout-link"><span class="menu-icon">→</span>Sign-Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">Course Feedback</div>
+            <div class="header-right">
+                <div class="header-icon">🔔</div>
+                <a href="profile.html" style="text-decoration: none;">
+                    <div class="header-icon">👤</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="feedback-container">
+            <!-- Feedback Header -->
+            <div class="feedback-header">
+                <h2>Course Feedback</h2>
+                <div class="feedback-subtitle">Please share your feedback about your course to help us improve the learning experience</div>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="feedback-form-wrapper">
+                <div class="success-message" id="successMessage">
+                    ✓ Thank you! Your feedback has been submitted successfully.
+                </div>
+
+                <form id="feedbackForm">
+                    <!-- Course Selection -->
+                    <div class="form-group">
+                        <label for="course">Course <span style="color: red;">*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Select a Course --</option>
+                            <option value="GEC13">GEC13 - Literature of the Philippines</option>
+                            <option value="CPT05">CPT05 - Computer Programming and Operating System (lab)</option>
+                            <option value="GEC06">GEC06 - Purposive Communication</option>
+                            <option value="CPT06">CPT06 - Computer Control System and Machine</option>
+                            <option value="GEC05">GEC05 - Mathematics in the Modern World</option>
+                            <option value="PE003">PE003 - Individual/Dual Sports/Games</option>
+                            <option value="GEC07">GEC07 - Art Appreciation</option>
+                        </select>
+                    </div>
+
+                    <!-- Instructor Name -->
+                    <div class="form-group">
+                        <label for="instructor">Instructor Name <span style="color: red;">*</span></label>
+                        <input type="text" id="instructor" name="instructor" placeholder="Enter instructor name" required>
+                    </div>
+
+                    <!-- Course Content Rating -->
+                    <div class="form-group">
+                        <label>Course Content Quality <span style="color: red;">*</span></label>
+                        <div class="rating-group">
+                            <button type="button" class="rating-btn" data-value="1" data-field="contentRating">1</button>
+                            <button type="button" class="rating-btn" data-value="2" data-field="contentRating">2</button>
+                            <button type="button" class="rating-btn" data-value="3" data-field="contentRating">3</button>
+                            <button type="button" class="rating-btn" data-value="4" data-field="contentRating">4</button>
+                            <button type="button" class="rating-btn" data-value="5" data-field="contentRating">5</button>
+                        </div>
+                        <input type="hidden" id="contentRating" name="contentRating" required>
+                    </div>
+
+                    <!-- Teaching Method Rating -->
+                    <div class="form-group">
+                        <label>Teaching Method <span style="color: red;">*</span></label>
+                        <div class="rating-group">
+                            <button type="button" class="rating-btn" data-value="1" data-field="teachingRating">1</button>
+                            <button type="button" class="rating-btn" data-value="2" data-field="teachingRating">2</button>
+                            <button type="button" class="rating-btn" data-value="3" data-field="teachingRating">3</button>
+                            <button type="button" class="rating-btn" data-value="4" data-field="teachingRating">4</button>
+                            <button type="button" class="rating-btn" data-value="5" data-field="teachingRating">5</button>
+                        </div>
+                        <input type="hidden" id="teachingRating" name="teachingRating" required>
+                    </div>
+
+                    <!-- Overall Satisfaction -->
+                    <div class="form-group">
+                        <label>Overall Satisfaction <span style="color: red;">*</span></label>
+                        <div class="rating-group">
+                            <button type="button" class="rating-btn" data-value="1" data-field="satisfactionRating">1</button>
+                            <button type="button" class="rating-btn" data-value="2" data-field="satisfactionRating">2</button>
+                            <button type="button" class="rating-btn" data-value="3" data-field="satisfactionRating">3</button>
+                            <button type="button" class="rating-btn" data-value="4" data-field="satisfactionRating">4</button>
+                            <button type="button" class="rating-btn" data-value="5" data-field="satisfactionRating">5</button>
+                        </div>
+                        <input type="hidden" id="satisfactionRating" name="satisfactionRating" required>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="form-group">
+                        <label for="comments">Additional Comments</label>
+                        <textarea id="comments" name="comments" placeholder="Share any additional feedback or suggestions..."></textarea>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit Feedback</button>
+                        <button type="button" class="btn-cancel" onclick="goBack()">Cancel</button>
+                    </div>
+
+                    <div class="required-note">
+                        * Required fields
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Rating buttons functionality
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const fieldName = this.dataset.field;
+                const value = this.dataset.value;
+
+                // Remove active class from all buttons in this group
+                document.querySelectorAll(`[data-field="${fieldName}"]`).forEach(b => {
+                    b.classList.remove('active');
+                });
+
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                // Set hidden input value
+                document.getElementById(fieldName).value = value;
+            });
+        });
+
+        // Form submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                this.reset();
+                document.querySelectorAll('.rating-btn.active').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.getElementById('successMessage').style.display = 'none';
+            }, 2000);
+        });
+
+        // Toggle submenu
+        function toggleSubmenu(event, id) {
+            event.preventDefault();
+            const submenu = document.getElementById(id);
+            const arrow = event.target.closest('a').querySelector('.arrow');
+            
+            if (submenu.style.display === 'none' || submenu.style.display === '') {
+                submenu.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                submenu.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>
