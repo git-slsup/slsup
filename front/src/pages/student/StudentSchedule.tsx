@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, MapPin, User, ChevronLeft, ChevronRight, Loader2, RefreshCw } from 'lucide-react';
+import { Clock, MapPin, User } from 'lucide-react';
 import { logger } from '../../utils/logger';
 import { userApi } from '../../services/api';
 

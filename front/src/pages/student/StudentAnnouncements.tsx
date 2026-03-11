@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Megaphone, Calendar, ChevronRight, Search, Loader2, Bell } from 'lucide-react';
+import { Calendar, Bell } from 'lucide-react';
 import { logger } from '../../utils/logger';
 import { userApi } from '../../services/api';
 

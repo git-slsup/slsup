@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { BookOpen, Clock, Search, FileText, Loader2, ExternalLink, XCircle, CheckCircle, AlertCircle } from 'lucide-react';
+import { BookOpen, Clock, Search, FileText, Loader2, ExternalLink, XCircle, CheckCircle } from 'lucide-react';
 import { logger } from '../../utils/logger';
 import { userApi } from '../../services/api';
 

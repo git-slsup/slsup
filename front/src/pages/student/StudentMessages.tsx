@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { logger } from '../../utils/logger';
 import { Mail, Send, User, X, Loader2 } from 'lucide-react';
 import { userApi } from '../../services/api';

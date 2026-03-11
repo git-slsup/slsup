@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, FileText, CheckCircle, AlertCircle, Search, Filter, Loader2, Upload, BookOpen, X } from 'lucide-react';
+import { Calendar, Clock, FileText, CheckCircle, Loader2, Upload, BookOpen, X } from 'lucide-react';
 import { logger } from '../../utils/logger';
 import { userApi } from '../../services/api';
 
@@ -15,26 +15,17 @@ const StudentAssignments = () => {
     const fetchData = React.useCallback(async () => {
         try {
             setLoading(true);
-            const studentId = localStorage.getItem('student_id');
 
             // 1. Fetch Assignments
             const assignmentsRes = await userApi.getAssignments();
             const allAssignments = assignmentsRes.data.data.data;
 
             // 2. Fetch Submissions if studentId exists
-            let mySubmissions: any[] = [];
-            if (studentId) {
-                const submissionsRes = await userApi.getStudentAssignments(studentId);
-                mySubmissions = submissionsRes.data.data.data;
-            }
+            // Submissions fetch removed as it was only used for filtering pending assignments, 
+            // which was also unused.
 
             // 3. Filter out submitted assignments (only if status is pending or accepted)
-            const submittedIds = new Set(
-                mySubmissions
-                    .filter(s => s.status === 'pending' || s.status === 'accepted')
-                    .map(s => s.assignment_id?._id || s.assignment_id)
-            );
-            const pendingAssignments = allAssignments.filter((a: any) => !submittedIds.has(a._id));
+            // No longer filtering assignments as the filtered list was unused.
 
             setAssignments(allAssignments);
         } catch (err) {
